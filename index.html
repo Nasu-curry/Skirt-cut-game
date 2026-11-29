@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>スカートカットゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+
+    <!-- 画面上部：状態とスコア -->
+    <div id="hud">
+      <span id="status-text">待機中</span>
+      <span id="score-text">スコア: 0</span>
+    </div>
+
+    <!-- スタート画面 -->
+    <div id="start-panel" class="panel">
+      <h1>スカートカット</h1>
+      <p>スペースキー・クリック・タップでハサミを止めて、<br>赤いラインを狙って切ろう！</p>
+      <button id="start-button">スタート</button>
+    </div>
+
+    <!-- 結果画面 -->
+    <div id="result-panel" class="panel hidden">
+      <h2 id="result-rank">PERFECT</h2>
+      <p id="result-score">1000 点</p>
+      <p id="result-error">誤差: 0.0%</p>
+      <button id="retry-button">リトライ</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* ページ全体 */
+html, body {
+  margin: 0; height: 100%;
+  background: #2b2d42;
+  font-family: "Hiragino Sans", "Meiryo", sans-serif;
+  color: #fff;
+}
+body { display: flex; align-items: center; justify-content: center; }
+
+/* ゲーム領域：4:3を保って画面に収める */
+#game-wrap {
+  position: relative;
+  width: min(100vw, 133.33vh);
+  aspect-ratio: 4 / 3;
+}
+#game-canvas { width: 100%; height: 100%; display: block; background: #f1e9e0; }
+
+/* 上部の表示 */
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  padding: 1.5% 3%; font-size: clamp(14px, 2.4vw, 24px);
+  color: #333; font-weight: bold; pointer-events: none;
+}
+
+/* スタート・結果の共通パネル */
+.panel {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  padding: 4% 6%; border-radius: 16px; text-align: center;
+  min-width: 40%;
+}
+.panel h1, .panel h2 { margin: 0 0 0.5em; font-size: clamp(22px, 4vw, 40px); }
+.panel p { margin: 0.4em 0; font-size: clamp(14px, 2.4vw, 22px); }
+.hidden { display: none; }
+
+button {
+  margin-top: 1em; padding: 0.6em 1.8em;
+  font-size: clamp(14px, 2.4vw, 22px); font-weight: bold;
+  border: none; border-radius: 999px; cursor: pointer;
+  background: #ef476f; color: #fff;
+}
+button:hover { background: #d63a5f; }
+
+/* 評価ごとの色 */
+.rank-PERFECT { color: #ffd166; }
+.rank-GREAT   { color: #06d6a0; }
+.rank-GOOD    { color: #4cc9f0; }
+.rank-MISS    { color: #adb5bd; }
+
+/* スマホ対応：タップ時のズーム・選択・スクロールを防ぐ */
+#game-canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+body { overflow: hidden; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); box-sizing: border-box; }
